@@ -41,6 +41,10 @@ checks:
      generator_command: "python3 ref/gen.py wrap", reference_command: "python3 ref/run.py wrap", command: "python3 port/run.py wrap"}
   - {id: diff_luhn, kind: differential, runner: ci, required: false, cases: 200, timeout_s: 300,
      generator_command: "python3 ref/gen.py luhn", reference_command: "python3 ref/run.py luhn", command: "python3 port/run.py luhn"}
+  - {id: diff_roman, kind: differential, runner: ci, required: false, cases: 200, timeout_s: 300,
+     generator_command: "python3 ref/gen.py roman", reference_command: "python3 ref/run.py roman", command: "python3 port/run.py roman"}
+  - {id: diff_djb2, kind: differential, runner: ci, required: false, cases: 200, timeout_s: 300,
+     generator_command: "python3 ref/gen.py djb2", reference_command: "python3 ref/run.py djb2", command: "python3 port/run.py djb2"}
 
 protected_paths: [ref/**, port/run.py, scripts/**]
 
@@ -102,6 +106,8 @@ parity:
     - {id: words, what: "sk_words() prints what the C sk_words() prints", kind: function, checks: [diff_words]}
     - {id: wrap, what: "sk_wrap() prints what the C sk_wrap() prints", kind: function, checks: [diff_wrap]}
     - {id: luhn, what: "sk_luhn() prints what the C sk_luhn() prints", kind: function, checks: [diff_luhn]}
+    - {id: roman, what: "sk_roman() prints what the C sk_roman() prints", kind: function, checks: [diff_roman]}
+    - {id: djb2, what: "sk_djb2() prints what the C sk_djb2() prints", kind: function, checks: [diff_djb2]}
     - {id: coverage, what: "every function ref/strkit.h exports is listed", kind: coverage, checks: [surface]}
 
 # What the poster expects (D72). The board reads this back in plain words before posting and on the project page.
