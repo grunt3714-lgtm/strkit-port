@@ -24,7 +24,16 @@ def sk_caesar(s, k):
 
 
 def sk_words(s):
-    raise NotImplementedError
+    """Count words: runs of characters that are neither spaces nor tabs."""
+    count = 0
+    in_word = False
+    for c in s:
+        if c in " \t":
+            in_word = False
+        elif not in_word:
+            in_word = True
+            count += 1
+    return str(count)
 
 
 def sk_wrap(s, width):
