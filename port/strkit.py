@@ -72,4 +72,21 @@ def sk_wrap(s, width):
 
 
 def sk_luhn(s):
-    raise NotImplementedError
+    """Luhn checksum over the digits; spaces are ignored. "invalid" for any other character or fewer than 2 digits."""
+    n = 0
+    total = 0
+    for ch in reversed(s):
+        if ch == " ":
+            continue
+        if not "0" <= ch <= "9":
+            return "invalid"
+        d = ord(ch) - 48
+        if n % 2 == 1:
+            d *= 2
+            if d > 9:
+                d -= 9
+        total += d
+        n += 1
+    if n < 2:
+        return "invalid"
+    return "ok" if total % 10 == 0 else "bad"
