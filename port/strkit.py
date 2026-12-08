@@ -6,7 +6,8 @@ without the newline. ref/strkit.c is the specification: same inputs, same output
 
 
 def sk_trim(s):
-    raise NotImplementedError
+    # C: drop leading/trailing ' ' and '\t' (only those), print "[%s]".
+    return "[" + s.strip(" \t") + "]"
 
 
 def sk_squeeze(s):
