@@ -67,8 +67,43 @@ def sk_words(s):
     return str(count)
 
 
+def _atoi_c(t):
+    """C atoi(t) == (int)strtol(t, NULL, 10): parse like strtoll, clamp to 64 bits,
+    then truncate to a 32-bit signed int (wraps)."""
+    v = _strtoll_c(t)
+    return ((v + 2 ** 31) % 2 ** 32) - 2 ** 31
+
+
 def sk_wrap(s, width):
-    raise NotImplementedError
+    # C: greedy wrap; words joined by one space while cur+1+len <= width, else '|';
+    # a word longer than width gets its own line; width < 1 -> main prints ERR.
+    w = _atoi_c(width)
+    if w < 1:
+        return "ERR"
+    out = []
+    cur = 0
+    i, n = 0, len(s)
+    while i < n:
+        while i < n and s[i] in " \t":
+            i += 1
+        if i >= n:
+            break
+        j = i
+        while j < n and s[j] not in " \t":
+            j += 1
+        word = s[i:j]
+        ln = len(word)
+        if not out:            # C: j == 0, first word
+            cur = ln
+        elif cur + 1 + ln <= w:
+            out.append(" ")
+            cur += 1 + ln
+        else:
+            out.append("|")
+            cur = ln
+        out.append(word)
+        i = j
+    return "".join(out)
 
 
 def sk_luhn(s):
