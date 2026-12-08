@@ -19,8 +19,39 @@ def sk_squeeze(s):
     return "".join(out)
 
 
+def _strtoll_c(t):
+    """C strtoll(t, NULL, 10): skip leading whitespace, optional sign, digits; junk ends it;
+    no digits -> 0; overflow clamps to LLONG_MIN / LLONG_MAX."""
+    LLONG_MIN, LLONG_MAX = -(2 ** 63), 2 ** 63 - 1
+    i, n = 0, len(t)
+    while i < n and t[i] in " \t\n\v\f\r":
+        i += 1
+    neg = False
+    if i < n and t[i] in "+-":
+        neg = t[i] == "-"
+        i += 1
+    j = i
+    while j < n and "0" <= t[j] <= "9":
+        j += 1
+    if j == i:
+        return 0  # no digits
+    v = int(t[i:j])
+    v = -v if neg else v
+    return max(LLONG_MIN, min(LLONG_MAX, v))
+
+
 def sk_caesar(s, k):
-    raise NotImplementedError
+    # C: sh = ((k % 26) + 26) % 26 with truncated k % 26; shift ASCII letters, keep case.
+    sh = _strtoll_c(k) % 26
+    out = []
+    for c in s:
+        if "a" <= c <= "z":
+            out.append(chr((ord(c) - 97 + sh) % 26 + 97))
+        elif "A" <= c <= "Z":
+            out.append(chr((ord(c) - 65 + sh) % 26 + 65))
+        else:
+            out.append(c)
+    return "".join(out)
 
 
 def sk_words(s):
