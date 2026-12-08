@@ -11,7 +11,12 @@ def sk_trim(s):
 
 
 def sk_squeeze(s):
-    raise NotImplementedError
+    """Collapse every run of one repeated character to a single one."""
+    out = []
+    for ch in s:
+        if not out or ch != out[-1]:
+            out.append(ch)
+    return "".join(out)
 
 
 def sk_caesar(s, k):
