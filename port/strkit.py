@@ -125,3 +125,11 @@ def sk_luhn(s):
     if n < 2:
         return "invalid"
     return "ok" if total % 10 == 0 else "bad"
+
+
+def sk_djb2(s):
+    """djb2 over the bytes, in 32-bit unsigned arithmetic."""
+    h = 5381
+    for ch in s:
+        h = (h * 33 + ord(ch)) & 0xFFFFFFFF
+    return str(h)
